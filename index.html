@@ -25,7 +25,10 @@
         >
     </div>
 
-    <section class="language-grid" id="languages" aria-label="Programming languages">
+    <section class="language-layout" id="languages" aria-label="Programming languages">
+
+        <div class="language-grid"> 
+        
         <a
             class="language-card html"
             href="html.html"
@@ -80,13 +83,19 @@
             <span class="symbol">C++</span>
             <span class="language-name">C++</span>
         </a>
+    
+      </div>
 
     </section>
+
 
     <p class="no-results" id="noResults">
         No matching language found. Try another search.
     </p>
+
 </main>
+
+<div id="page-translation"></div>
 
 <footer class="site-footer">
     <nav>
@@ -123,6 +132,21 @@ searchInput.addEventListener("input", function () {
 
     noResultsMessage.style.display =
         visibleCount > 0 ? "none" : "block";
+
+    document.querySelectorAll('.language-link').forEach(button => {
+    button.addEventListener('click', function(event) {
+        event.preventDefault();
+
+        const destination = this.href;
+        const transition = document.getElementById('page-transition');
+
+        transition.classList.add('active');
+
+        setTimeout(() => {
+            window.location.href = destination;
+        }, 450);
+    });
+});
 });
 
 </script>
@@ -237,10 +261,10 @@ h1 {
 .language-card {
     position: relative;
     display: flex;
-    min-height: 165px;
+    min-height: 180px;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: left;
+    justify-content: left;
     gap: 12px;
     padding: 18px 10px;
     border: 3px solid var(--border);
@@ -399,10 +423,19 @@ h1 {
 
 /* Tablet */
 @media (max-width: 900px) {
-    .language-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    .language-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
 }
+
+.language-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+    }
 
 /* Phone */
 @media (max-width: 600px) {
@@ -443,6 +476,61 @@ h1 {
     .language-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* Page transition overlay */
+#page-transition {
+    position: fixed;
+    inset: 0;
+    background: #dceafa;
+    z-index: 99999;
+    transform: translateX(100%);
+    transition: transform 0.45s ease-in-out;
+    pointer-events: none;
+}
+
+#page-transition.active {
+    transform: translateX(1);
+}
+
+.language-page {
+    animation: pageEnter 1.2s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageEnter {
+    0% {
+        opacity: 5;
+        transform: translateX(180px)
+        scale(0.92);
+        filter:blur(8px);
+    }
+
+    60% {
+        opacity: 1;
+        filter:blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0)
+        scale(1);
+        filter: blur();
+    }
+}
+
+.language-card {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.language-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.language-card:active {
+    transform: scale(0.94);
 }
 </style>
 </body>
