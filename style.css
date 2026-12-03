@@ -1,0 +1,318 @@
+/* ==============================
+   WorksOnMyPC — Website styles
+   ============================== */
+
+:root {
+    --background: #d9f0fc;
+    --text: #19364d;
+    --border: #456b7d;
+    --button: #fff0a8;
+    --white: #ffffff;
+    --muted: #526d7d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* Header */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 5%;
+}
+
+.site-name {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.home-button,
+.back-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 3px solid var(--border);
+    border-radius: 28px;
+    background: var(--button);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 var(--border);
+    transition: 0.2s ease;
+}
+
+.home-button:hover,
+.back-button:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--border);
+}
+
+/* Main section */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 20px 75px;
+    text-align: center;
+}
+
+h1 {
+    margin: 15px 0;
+    font-size: clamp(32px, 5vw, 54px);
+}
+
+.subtitle {
+    margin: 0 0 30px;
+    color: #34566b;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+/* Search */
+.search-box {
+    max-width: 760px;
+    margin: 0 auto 32px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 16px 24px;
+    border: 3px solid var(--border);
+    border-radius: 40px;
+    font-size: 17px;
+    outline: none;
+}
+
+.search-box input:focus {
+    box-shadow: 0 0 0 4px rgba(69, 107, 125, 0.15);
+}
+
+/* Language cards */
+.language-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.language-card {
+    position: relative;
+    display: flex;
+    min-height: 165px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 10px;
+    border: 3px solid var(--border);
+    border-radius: 28px;
+    background: var(--white);
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: 0 8px 0 var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.language-card:hover,
+.language-card:focus-visible {
+    z-index: 2;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 0 var(--border);
+    outline: none;
+}
+
+/* Tooltip shown when the pointer hovers over a card */
+.language-card::after {
+    content: attr(data-description);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 14px);
+    width: 220px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--text);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 6px);
+    transition: 0.2s ease;
+}
+
+.language-card::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 5px);
+    border: 7px solid transparent;
+    border-top-color: var(--text);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%);
+    transition: 0.2s ease;
+}
+
+.language-card:hover::after,
+.language-card:hover::before,
+.language-card:focus-visible::after,
+.language-card:focus-visible::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.symbol {
+    display: grid;
+    width: 70px;
+    height: 70px;
+    place-items: center;
+    border: 3px solid var(--border);
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.html .symbol,
+.cpp .symbol {
+    background: #f9d6c7;
+}
+
+.python .symbol {
+    background: #fff0b5;
+}
+
+.javascript .symbol {
+    background: #c9f1e5;
+}
+
+.java .symbol {
+    background: #f7d2e5;
+}
+
+.language-name {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.no-results {
+    display: none;
+    margin-top: 25px;
+    color: var(--muted);
+}
+
+/* Individual language pages */
+.content-card {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 28px;
+    border: 3px solid var(--border);
+    border-radius: 24px;
+    background: var(--white);
+    box-shadow: 0 7px 0 var(--border);
+    text-align: left;
+}
+
+.content-card h2 {
+    margin-top: 0;
+}
+
+.content-card p,
+.content-card li {
+    color: #34566b;
+    line-height: 1.7;
+}
+
+.content-card pre {
+    overflow-x: auto;
+    padding: 18px;
+    border: 1px solid #bdd7e4;
+    border-radius: 12px;
+    background: #edf7fc;
+    color: var(--text);
+    line-height: 1.55;
+}
+
+/* Footer */
+.site-footer {
+    padding: 25px 15px;
+    border-top: 3px solid var(--border);
+    background: var(--white);
+    color: var(--muted);
+    text-align: center;
+}
+
+.site-footer nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-bottom: 15px;
+}
+
+.site-footer a {
+    color: #456779;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .language-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    .site-header {
+        padding: 16px 5%;
+    }
+
+    .site-name {
+        font-size: 21px;
+    }
+
+    main {
+        padding: 24px 16px 55px;
+    }
+
+    .language-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .language-card {
+        min-height: 145px;
+        border-radius: 23px;
+    }
+
+    .symbol {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Keep hover descriptions usable on small touch screens. */
+    .language-card::after {
+        width: min(210px, 80vw);
+    }
+}
+
+@media (max-width: 350px) {
+    .language-grid {
+        grid-template-columns: 1fr;
+    }
+}
