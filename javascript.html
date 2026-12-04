@@ -18,18 +18,66 @@
 
     <section class="content-card">
         <h2>What is JavaScript?</h2>
-        <p>JavaScript is a programming language that adds interactivity to websites. It can respond to user actions, update page content, and communicate with web servers.</p>
+        <p>JavaScript is a high-level programming language commonly used to make websites interactive and dynamic. It allows websites to respond to user actions, update information, validate forms, and display interactive content.</p>
 
-        <h2>What is it used for?</h2>
+        <p>It is commonly used alongside HTML and CSS in web development.</p>
+
+        <p>JavaScript was created by Brendan Eich in 1995. It was originally developed for the Netscape browser to add interactive features to websites. Today, it is widely used in both frontend and backend development.</p>
+        <h2>FAQ: Is Java and Javascript the same?</h2>
+        <p>No. Java and JavaScript are two different programming languages. Although their names are similar, they have different purposes and uses. Java is commonly used for developing applications, software, and backend systems, while JavaScript is mainly used to make websites interactive and dynamic.</p>
+
+        <h2>What is Javascript used for?</h2>
         <ul>
                 <li>Interactive websites and web applications</li>
                 <li>Browser-based games</li>
                 <li>Server-side development</li>
         </ul>
+        <h2>Important features of Javascript</h2>
+        <ul>
+<li>Makes webpages interactive</li>
+<li>Supports event handling</li>
+<li>Works with HTML and CSS</li>
+<li>Supports object-oriented and functional programming</li>
+<li>Can run in web browsers</li>
+<li>Supports asynchronous operations</li>    
+        </ul>
+        <h2>Academic applications</h2>
+<ul>
+<li>Create interactive educational websites</li>
+<li>Develop online quizzes</li>
+<li>Build calculators</li>
+<li>Create student registration forms</li>
+<li>Develop simple browser games</li>
+<li>- Practice problem-solving through coding</li>
+</ul>
+        <h2>Tools/IDE used</h2>
+        <ul>
+            <li>Visual Studio Code</li>
+            <li>Google Chrome Developer Tools</li>
+            <li>CodePen</li>
+            <li>JSFiddle</li>
+            <li>Node.js</li>
+        </ul>
 
         <h2>Simple code example</h2>
-        <pre><code>const greeting = &quot;Hello, world!&quot;;
-console.log(greeting);</code></pre>
+        <pre><code>let name = "Student";
+
+function greet() {
+    alert("Hello, " + name + "!");
+}
+
+greet();</code></pre>
+
+    <h2> Explanations </h2>
+    <ul>
+        <li><code> let </code> declares a variable.</li>
+        <li><code> name </code> stores a text value.</li>
+        <li><code> function </code> creates a reusable block of code.</li>
+        <li><code> alert() </code> displays the message.</li>
+        <li><code> greet() </code> calls the function.</li>
+
+
+    </ul>
 
         <a class="back-button" href="index.html">← Back to languages</a>
     </section>
@@ -361,6 +409,11 @@ h1 {
         grid-template-columns: 1fr;
     }
 }
+.language-page {
+    animation: pageEnter 1.2s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 
 </style>
 <script>
