@@ -178,32 +178,35 @@ h1 {
 }
 
 .symbol {
-    display: grid;
-    width: 70px;
-    height: 70px;
-    place-items: center;
-    border: 3px solid var(--border);
+    font-size: 45px;
+    width: 85px;
+    height: 85px;
     border-radius: 50%;
-    font-size: 20px;
-    font-weight: 800;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 15px;
+    border: 2px solid #456b7d;
 }
 
 .html .symbol,
 .cpp .symbol {
-    background: #f9d6c7;
+    background: #f4f1f0;
 }
 
 .python .symbol {
-    background: #fff0b5;
+    background: #ffffff;
 }
 
 .javascript .symbol {
-    background: #c9f1e5;
+    background: #f3f4f4;
 }
 
 .java .symbol {
     background: #f7d2e5;
-}
+}   
 
 .language-name {
     font-size: 19px;
@@ -301,8 +304,14 @@ h1 {
     }
 
     .symbol {
-        width: 60px;
-        height: 60px;
+    font-size: 55px;
+    display: block;
+    margin: 0 auto 15px;
+    background: none;
+    border: none;
+    width: auto;
+    height: auto;
+}
     }
 
     /* Keep hover descriptions usable on small touch screens. */
