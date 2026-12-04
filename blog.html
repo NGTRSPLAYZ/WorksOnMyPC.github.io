@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | WorksOnMyPC</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+
+        <div class="site-name">WorksOnMyPC</div>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="blog.html" class="active">Blog</a>
+        </nav>
+
+    </header>
+
+    <main class="blog-main">
+
+        <!-- Blog Heading -->
+        <section class="blog-heading">
+            <h1>Blog</h1>
+            <p class="subtitle">Notes about learning to program.</p>
+        </section>
+
+        <!-- Blog Posts -->
+        <section class="blog-grid">
+
+            <!-- POST 1 -->
+           <article class="blog-card" id="post-1">
+
+                <h2>Why Learning Programming is Important</h2>
+
+                <p class="post-meta">
+                    December 4, 2026 | By James Danielle V. Guevarra
+                </p>
+
+                <div class="post-content">
+                    Learning programming helps us develop
+                    problem-solving skills and logical thinking.
+                    It also allows us to create websites,
+                    applications, games, and other useful
+                    technologies. As technology continues to
+                    grow, programming becomes an important skill
+                    for students and future professionals.
+                </div>
+
+                <!-- Like and Share -->
+                <div class="post-actions">
+
+                    <button class="like-button" type="button">
+                        ♡ Like <span class="like-count">0</span>
+                    </button>
+
+                    <button class="share-button" type="button">
+                        Share
+                    </button>
+
+                </div>
+
+                <!-- Comments -->
+                <div class="comments-section">
+
+                    <h3>Comments</h3>
+
+                    <form class="comment-form">
+
+                        <input
+                            type="text"
+                            class="comment-name"
+                            placeholder="Your name"
+                            required
+                        >
+
+                        <textarea
+                            class="comment-input"
+                            placeholder="Write a comment"
+                            required
+                        ></textarea>
+
+                        <button type="submit" class="comment-button">
+                            Post comment
+                        </button>
+
+                    </form>
+
+                    <div class="comment-list"></div>
+
+                </div>
+
+            </article>
+
+
+            <!-- POST 2 -->
+            <article class="blog-card" id="post-2">
+                <h2>Getting Started with Python</h2>
+
+                <p class="post-meta">
+                    December 4, 2026 | By Aneehsa Gomez Neri
+                </p>
+
+                <div class="post-content">
+                    Python is one of the most beginner-friendly
+                    programming languages. Its simple and readable
+                    syntax makes it easier for students to
+                    understand programming concepts. Python is
+                    commonly used in web development, automation,
+                    data analysis, artificial intelligence,
+                    and machine learning.
+                </div>
+
+                <div class="post-actions">
+
+                    <button class="like-button" type="button">
+                        ♡ Like <span class="like-count">0</span>
+                    </button>
+
+                    <button class="share-button" type="button">
+                        Share
+                    </button>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#languages">Languages</a>
+        </nav>
+
+        <p>© 2026 WorksOnMyPC | Learn Programming</p>
+
+    </footer>
+
+</body>
+</html>
