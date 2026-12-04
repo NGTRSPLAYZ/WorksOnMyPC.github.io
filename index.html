@@ -109,11 +109,35 @@ href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
 <div id="page-translation"></div>
 
 <footer class="site-footer">
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#languages">Languages</a>
-    </nav>
-    <p>© 2026 WorksOnMyPC | Learn Programming</p>
+    <div class="footer-inner">
+        <h2>WorksOnMyPC</h2>
+        <p class="footer-intro">Meet our team and get in touch!</p>
+
+        <h3>Our Contacts</h3>
+        <div class="footer-contacts">
+            <section class="footer-member">
+                <h4>Aneehsa Neri</h4>
+                <p><strong>Email:</strong> <a href="mailto:aneehsa.neri@msugensan.edu.ph">aneehsa.neri@msugensan.edu.ph</a></p>
+                <p><strong>Course:</strong> <span>Bachelor of Science in Information Technology</span></p>
+            </section>
+            <section class="footer-member">
+                <h4>James Danielle Guevarra</h4>
+                <p><strong>Email:</strong> <a href="mailto:jamesdanielle.guevarra@msugensan.edu.ph">jamesdanielle.guevarra@msugensan.edu.ph</a></p>
+                <p><strong>Course:</strong> <span>Bachelor of Science in Information Technology</span></p>
+            </section>
+            <section class="footer-member">
+                <h4>Shannyn Pantinople</h4>
+                <p><strong>Email:</strong> <a href="mailto:shannyn.pantinople@msugensan.edu.ph">shannyn.pantinople@msugensan.edu.ph</a></p>
+                <p><strong>Course:</strong> <span>Bachelor of Science in Information Technology</span></p>
+            </section>
+        </div>
+
+        <div class="footer-school">
+            <h3>Our School</h3>
+            <p>Mindanao State University - General Santos</p>
+        </div>
+        <p class="footer-copyright">© 2026 WorksOnMyPC | Learn Programming</p>
+    </div>
 </footer>
 
 <script>
@@ -413,23 +437,85 @@ h1 {
 
 /* Footer */
 .site-footer {
-    padding: 25px 15px;
+    padding: 35px 20px 20px;
     border-top: 3px solid var(--border);
     background: var(--white);
     color: var(--muted);
     text-align: center;
 }
 
-.site-footer nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 28px;
-    margin-bottom: 15px;
+.footer-inner {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+}
+
+.footer-inner h2 {
+    margin: 0 0 8px;
+    color: var(--text);
+}
+
+.footer-intro {
+    margin: 0 0 25px;
+}
+
+.footer-inner h3 {
+    margin: 22px 0 14px;
+    color: var(--text);
+}
+
+.footer-contacts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    text-align: left;
+}
+
+.footer-member {
+    min-width: 0;
+    padding: 18px;
+    border: 2px solid #bdd7e4;
+    border-radius: 18px;
+    background: #edf7fc;
+}
+
+.footer-member h4 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.footer-member p {
+    margin: 8px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .site-footer a {
     color: #456779;
+}
+
+.footer-school {
+    margin-top: 22px;
+}
+
+.footer-school h3 {
+    margin-bottom: 8px;
+}
+
+.footer-school p,
+.footer-copyright {
+    margin: 8px 0;
+}
+
+.footer-copyright {
+    padding-top: 16px;
+    border-top: 1px solid #d5e5ed;
+}
+
+@media (max-width: 700px) {
+    .footer-contacts {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Tablet */
